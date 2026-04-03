@@ -26,14 +26,19 @@ export default function BookingCalendar({ onRangeSelect }: Props) {
       .catch(() => setLoading(false))
   }, [])
 
+  const parseLocalDate = (dateStr: string): Date => {
+    const [year, month, day] = dateStr.split("-").map(Number)
+    return new Date(year, month - 1, day)
+  }
+
   const isDateDisabled = (date: Date): boolean => {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     if (date < today) return true
 
     return blockedPeriods.some((p) => {
-      const start = new Date(p.start)
-      const end = new Date(p.end)
+      const start = parseLocalDate(p.start)
+      const end = parseLocalDate(p.end)
       return date >= start && date < end
     })
   }
