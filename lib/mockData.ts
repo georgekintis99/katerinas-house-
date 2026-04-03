@@ -30,54 +30,209 @@ export const property = {
 
 export const heroImages = [
   {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/oaoojceu_IMG_3748.jpg",
-    alt: "Evening view of Katerina's House patio",
+    src: "/images/yard/yard-1.jpg",
+    alt: "Katerina's House — private yard in the evening",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/qywcec4r_IMG_1032.jpg",
-    alt: "Exterior of Katerina's House",
+    src: "/images/exterior/house-exterior.jpg",
+    alt: "Katerina's House — exterior view",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/6ocpjhpr_1F2D904B-0CD0-4077-A93C-67C0318EA0DD.jpg",
-    alt: "Aerial view of Kalamata beach",
+    src: "/images/exterior/drone-2.jpg",
+    alt: "Aerial view — Kalamata beach 100m away",
+  },
+  {
+    src: "/images/yard/yard-entrance.jpg",
+    alt: "Entrance and private garden",
   },
 ];
 
 export const galleryImages = [
+  // Exterior
   {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/oaoojceu_IMG_3748.jpg",
-    alt: "Evening patio with garden view",
-    category: "Outdoor",
-  },
-  {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/qywcec4r_IMG_1032.jpg",
-    alt: "House exterior — whitewashed facade",
+    src: "/images/exterior/house-exterior.jpg",
+    alt: "Katerina's House — full exterior",
     category: "Exterior",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/6ocpjhpr_1F2D904B-0CD0-4077-A93C-67C0318EA0DD.jpg",
-    alt: "Kalamata beach from above",
-    category: "Beach",
-  },
-  {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/oaoojceu_IMG_3748.jpg",
-    alt: "Private garden in the evening",
-    category: "Outdoor",
-  },
-  {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/qywcec4r_IMG_1032.jpg",
-    alt: "Front entrance and olive trees",
+    src: "/images/exterior/drone-1.jpg",
+    alt: "Drone view — house and surroundings",
     category: "Exterior",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_beach-rental-gr/artifacts/6ocpjhpr_1F2D904B-0CD0-4077-A93C-67C0318EA0DD.jpg",
-    alt: "The sea just 100m away",
-    category: "Beach",
+    src: "/images/exterior/drone-2.jpg",
+    alt: "Aerial view — Kalamata beach 100m away",
+    category: "Exterior",
+  },
+  // Outdoor / Yard
+  {
+    src: "/images/yard/yard-1.jpg",
+    alt: "Private yard — evening atmosphere",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-2.jpg",
+    alt: "Garden and outdoor seating",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-3.jpg",
+    alt: "Front yard — lush greenery",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-4.jpg",
+    alt: "Yard with outdoor furniture",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-5.jpg",
+    alt: "Private garden — daytime",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-6.jpg",
+    alt: "Garden path and plants",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-7.jpg",
+    alt: "Outdoor relaxation area",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-8.jpg",
+    alt: "Yard — morning light",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-9.jpg",
+    alt: "Front yard — wide view",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-10.jpg",
+    alt: "Garden terrace",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-entrance.jpg",
+    alt: "Entrance to the property",
+    category: "Outdoor",
+  },
+  {
+    src: "/images/yard/yard-sup.jpg",
+    alt: "SUP board and yard — beach gear included",
+    category: "Outdoor",
+  },
+  // Interior — Main Room
+  {
+    src: "/images/rooms/room-main-1.jpg",
+    alt: "Main bedroom — spacious and bright",
+    category: "Interior",
+  },
+  {
+    src: "/images/rooms/room-main-2.jpg",
+    alt: "Main bedroom — comfortable beds",
+    category: "Interior",
+  },
+  {
+    src: "/images/rooms/room-main-3.jpg",
+    alt: "Main room — natural light",
+    category: "Interior",
+  },
+  {
+    src: "/images/rooms/room-main-4.jpg",
+    alt: "Main room — detail",
+    category: "Interior",
+  },
+  {
+    src: "/images/rooms/room-main-5.jpg",
+    alt: "Main bedroom — full view",
+    category: "Interior",
+  },
+  // Interior — Small Room
+  {
+    src: "/images/rooms/room-small-1.jpg",
+    alt: "Second bedroom — cosy and comfortable",
+    category: "Interior",
+  },
+  {
+    src: "/images/rooms/room-small-2.jpg",
+    alt: "Second bedroom — natural light",
+    category: "Interior",
+  },
+  {
+    src: "/images/rooms/room-small-3.jpg",
+    alt: "Second bedroom — full view",
+    category: "Interior",
+  },
+  // Kitchen
+  {
+    src: "/images/kitchen/kitchen-1.jpg",
+    alt: "Fully equipped kitchen",
+    category: "Interior",
+  },
+  {
+    src: "/images/kitchen/kitchen-2.jpg",
+    alt: "Kitchen — appliances and counter",
+    category: "Interior",
+  },
+  {
+    src: "/images/kitchen/kitchen-3.jpg",
+    alt: "Kitchen — dining area",
+    category: "Interior",
+  },
+  {
+    src: "/images/kitchen/kitchen-4.jpg",
+    alt: "Kitchen — detail",
+    category: "Interior",
+  },
+  {
+    src: "/images/kitchen/kitchen-5.jpg",
+    alt: "Kitchen — cooking area",
+    category: "Interior",
+  },
+  {
+    src: "/images/kitchen/kitchen-6.jpg",
+    alt: "Kitchen — storage and prep",
+    category: "Interior",
+  },
+  {
+    src: "/images/kitchen/kitchen-7.jpg",
+    alt: "Kitchen — full view",
+    category: "Interior",
+  },
+  // Bathroom
+  {
+    src: "/images/bathroom/bathroom-1.jpg",
+    alt: "Modern bathroom with shower",
+    category: "Interior",
+  },
+  {
+    src: "/images/bathroom/bathroom-2.jpg",
+    alt: "Bathroom — clean and bright",
+    category: "Interior",
+  },
+  {
+    src: "/images/bathroom/bathroom-3.jpg",
+    alt: "Bathroom — amenities",
+    category: "Interior",
+  },
+  {
+    src: "/images/bathroom/bathroom-4.jpg",
+    alt: "Bathroom — detail",
+    category: "Interior",
+  },
+  {
+    src: "/images/bathroom/bathroom-5.jpg",
+    alt: "Bathroom — full view",
+    category: "Interior",
   },
 ];
 
-export type GalleryCategory = "All" | "Exterior" | "Outdoor" | "Beach" | "Interior";
-export const galleryCategories: GalleryCategory[] = ["All", "Exterior", "Outdoor", "Beach", "Interior"];
+export type GalleryCategory = "All" | "Exterior" | "Outdoor" | "Interior";
+export const galleryCategories: GalleryCategory[] = ["All", "Exterior", "Outdoor", "Interior"];
 
 export const amenities = [
   // Outdoor
