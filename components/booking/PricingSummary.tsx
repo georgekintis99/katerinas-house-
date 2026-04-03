@@ -13,6 +13,7 @@ type Props = {
   totalAmount: number
   depositAmount: number
   chargeAmount: number
+  breakdown?: { pricePerNight: number; nights: number; subtotal: number; label?: string }[]
 }
 
 export default function PricingSummary({
@@ -23,6 +24,7 @@ export default function PricingSummary({
   totalAmount,
   depositAmount,
   chargeAmount,
+  breakdown,
 }: Props) {
   return (
     <div className="sticky top-28">
@@ -76,10 +78,22 @@ export default function PricingSummary({
                 </div>
               )}
 
-              <div className="flex justify-between text-charcoal/70">
-                <span>€{property.pricePerNight} × {nights} night{nights !== 1 ? "s" : ""}</span>
-                <span>€{property.pricePerNight * nights}</span>
-              </div>
+              {breakdown && breakdown.length > 0 ? (
+                breakdown.map((item, i) => (
+                  <div key={i} className="flex justify-between text-charcoal/70">
+                    <span>
+                      €{item.pricePerNight} × {item.nights} night{item.nights !== 1 ? "s" : ""}
+                      {item.label ? <span className="text-xs text-olive ml-1">({item.label})</span> : null}
+                    </span>
+                    <span>€{item.subtotal}</span>
+                  </div>
+                ))
+              ) : (
+                <div className="flex justify-between text-charcoal/70">
+                  <span>€{property.pricePerNight} × {nights} night{nights !== 1 ? "s" : ""}</span>
+                  <span>€{property.pricePerNight * nights}</span>
+                </div>
+              )}
               <div className="flex justify-between text-charcoal/70">
                 <span>Cleaning fee</span>
                 <span>€{property.cleaningFee}</span>

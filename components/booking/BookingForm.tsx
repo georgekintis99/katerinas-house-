@@ -17,10 +17,18 @@ type FormData = {
   notes: string
 }
 
+type PriceData = {
+  breakdown: { pricePerNight: number; nights: number; subtotal: number; label?: string }[]
+  totalAccommodation: number
+  totalAmount: number
+  depositAmount: number
+}
+
 export default function BookingForm() {
 
   const [dateRange, setDateRange] = useState<DateRange | undefined>()
   const [nights, setNights] = useState(0)
+  const [priceData, setPriceData] = useState<PriceData | null>(null)
   const [form, setForm] = useState<FormData>({
     guestName: "",
     guestEmail: "",
@@ -32,13 +40,21 @@ export default function BookingForm() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
 
-  const totalAmount = nights * property.pricePerNight + property.cleaningFee
-  const depositAmount = property.deposit
+  const totalAmount = priceData?.totalAmount ?? (nights * property.pricePerNight + property.cleaningFee)
+  const depositAmount = priceData?.depositAmount ?? property.deposit
   const chargeAmount = form.paymentType === "deposit" ? depositAmount : totalAmount
 
   const handleRangeSelect = (range: DateRange | undefined, n: number) => {
     setDateRange(range)
     setNights(n)
+    if (range?.from && range?.to && n > 0) {
+      fetch(`/api/pricing?checkIn=${format(range.from, "yyyy-MM-dd")}&checkOut=${format(range.to, "yyyy-MM-dd")}`)
+        .then(r => r.json())
+        .then(setPriceData)
+        .catch(() => setPriceData(null))
+    } else {
+      setPriceData(null)
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -258,6 +274,7 @@ export default function BookingForm() {
           totalAmount={totalAmount}
           depositAmount={depositAmount}
           chargeAmount={chargeAmount}
+          breakdown={priceData?.breakdown}
         />
       </div>
     </div>

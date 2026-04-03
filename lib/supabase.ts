@@ -61,3 +61,12 @@ export type ContactSubmission = {
   message: string
   read: boolean
 }
+
+export type PricingOverride = {
+  id: string
+  created_at: string
+  start_date: string
+  end_date: string
+  price_per_night: number
+  label?: string
+}
