@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { DayPicker, type DateRange } from "react-day-picker"
 import { format, differenceInDays, subDays, addDays } from "date-fns"
 import "react-day-picker/dist/style.css"
-import { LogOut, RefreshCw, CheckCircle, XCircle, Clock, Trash2, Euro } from "lucide-react"
+import { LogOut, RefreshCw, CheckCircle, XCircle, Clock, Trash2, Euro, Save } from "lucide-react"
 import type { Booking, BlockedDate, PricingOverride } from "@/lib/supabase"
 
 const parseLocalDate = (dateStr: string) => {
@@ -42,7 +42,7 @@ export default function AdminDashboard() {
   const [blockedDates, setBlockedDates] = useState<BlockedDate[]>([])
   const [pricingOverrides, setPricingOverrides] = useState<PricingOverride[]>([])
   const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<"bookings" | "calendar" | "pricing">("bookings")
+  const [activeTab, setActiveTab] = useState<"bookings" | "calendar" | "pricing" | "settings">("bookings")
 
   // Calendar tab state
   const [calendarRange, setCalendarRange] = useState<DateRange | undefined>()
@@ -52,6 +52,13 @@ export default function AdminDashboard() {
   const [pricingRange, setPricingRange] = useState<DateRange | undefined>()
   const [newPriceAmount, setNewPriceAmount] = useState("")
   const [newPriceLabel, setNewPriceLabel] = useState("")
+
+  // Settings tab state
+  const [minStayNights, setMinStayNights] = useState("1")
+  const [weeklyDiscountPct, setWeeklyDiscountPct] = useState("0")
+  const [monthlyDiscountPct, setMonthlyDiscountPct] = useState("0")
+  const [settingsSaving, setSettingsSaving] = useState(false)
+  const [settingsSaved, setSettingsSaved] = useState(false)
 
   useEffect(() => {
     const t = sessionStorage.getItem("admin_token")
@@ -63,16 +70,22 @@ export default function AdminDashboard() {
   const fetchData = async (t: string) => {
     setLoading(true)
     try {
-      const [bRes, bdRes, prRes] = await Promise.all([
+      const [bRes, bdRes, prRes, stRes] = await Promise.all([
         fetch("/api/admin/bookings", { headers: { "x-admin-token": t } }),
         fetch("/api/admin/block-dates", { headers: { "x-admin-token": t } }),
         fetch("/api/admin/pricing", { headers: { "x-admin-token": t } }),
+        fetch("/api/admin/settings", { headers: { "x-admin-token": t } }),
       ])
       if (!bRes.ok) { router.push("/admin/login"); return }
-      const [bData, bdData, prData] = await Promise.all([bRes.json(), bdRes.json(), prRes.json()])
+      const [bData, bdData, prData, stData] = await Promise.all([bRes.json(), bdRes.json(), prRes.json(), stRes.json()])
       setBookings(bData.bookings || [])
       setBlockedDates(bdData.blockedDates || [])
       setPricingOverrides(prData.pricingOverrides || [])
+      if (stData.settings) {
+        setMinStayNights(stData.settings.min_stay_nights || "1")
+        setWeeklyDiscountPct(stData.settings.weekly_discount_pct || "0")
+        setMonthlyDiscountPct(stData.settings.monthly_discount_pct || "0")
+      }
     } catch {}
     setLoading(false)
   }
@@ -162,6 +175,23 @@ export default function AdminDashboard() {
     fetchData(token)
   }
 
+  const saveSettings = async () => {
+    if (!token) return
+    setSettingsSaving(true)
+    await fetch("/api/admin/settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-token": token },
+      body: JSON.stringify({
+        min_stay_nights: minStayNights,
+        weekly_discount_pct: weeklyDiscountPct,
+        monthly_discount_pct: monthlyDiscountPct,
+      }),
+    })
+    setSettingsSaving(false)
+    setSettingsSaved(true)
+    setTimeout(() => setSettingsSaved(false), 3000)
+  }
+
   const signOut = () => {
     sessionStorage.removeItem("admin_token")
     router.push("/admin/login")
@@ -245,7 +275,7 @@ export default function AdminDashboard() {
 
         {/* Tabs */}
         <div className="flex gap-0 mb-6 border-b border-sand/40">
-          {(["bookings", "calendar", "pricing"] as const).map((tab) => (
+          {(["bookings", "calendar", "pricing", "settings"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
@@ -255,7 +285,7 @@ export default function AdminDashboard() {
                   : "border-transparent text-charcoal/50 hover:text-charcoal"
               }`}
             >
-              {tab === "bookings" ? "Bookings" : tab === "calendar" ? "Block Dates" : "Pricing"}
+              {tab === "bookings" ? "Bookings" : tab === "calendar" ? "Block Dates" : tab === "pricing" ? "Pricing" : "Settings"}
             </button>
           ))}
         </div>
@@ -473,6 +503,96 @@ export default function AdminDashboard() {
                 </div>
               </>
             )}
+          </div>
+        )}
+
+        {/* ── Settings Tab ── */}
+        {activeTab === "settings" && (
+          <div>
+            <h2 className="text-xl text-charcoal mb-1" style={{ fontFamily: "var(--font-heading)" }}>
+              Booking Settings
+            </h2>
+            <p className="text-sm text-charcoal/50 mb-8">
+              Configure minimum stay requirements and length-of-stay discounts.
+            </p>
+
+            <div className="bg-white border border-sand/40 p-8 flex flex-col gap-8 max-w-xl">
+              {/* Min stay */}
+              <div>
+                <label className="text-xs tracking-wider uppercase text-charcoal/50 mb-2 block">
+                  Minimum Stay (nights)
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  max="30"
+                  value={minStayNights}
+                  onChange={e => setMinStayNights(e.target.value)}
+                  className="input-field w-32"
+                />
+                <p className="text-xs text-charcoal/40 mt-1">
+                  Guests cannot book fewer than this many nights.
+                </p>
+              </div>
+
+              {/* Weekly discount */}
+              <div>
+                <label className="text-xs tracking-wider uppercase text-charcoal/50 mb-2 block">
+                  Weekly Discount — 7+ nights (%)
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    min="0"
+                    max="50"
+                    value={weeklyDiscountPct}
+                    onChange={e => setWeeklyDiscountPct(e.target.value)}
+                    className="input-field w-32"
+                  />
+                  <span className="text-sm text-charcoal/50">%</span>
+                </div>
+                <p className="text-xs text-charcoal/40 mt-1">
+                  Set to 0 to disable. Applied to accommodation total (not cleaning fee).
+                </p>
+              </div>
+
+              {/* Monthly discount */}
+              <div>
+                <label className="text-xs tracking-wider uppercase text-charcoal/50 mb-2 block">
+                  Monthly Discount — 28+ nights (%)
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    min="0"
+                    max="50"
+                    value={monthlyDiscountPct}
+                    onChange={e => setMonthlyDiscountPct(e.target.value)}
+                    className="input-field w-32"
+                  />
+                  <span className="text-sm text-charcoal/50">%</span>
+                </div>
+                <p className="text-xs text-charcoal/40 mt-1">
+                  Set to 0 to disable. Overrides weekly discount for 28+ night bookings.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={saveSettings}
+                  disabled={settingsSaving}
+                  className="btn-primary flex items-center gap-2 disabled:opacity-50"
+                >
+                  <Save size={14} />
+                  {settingsSaving ? "Saving..." : "Save Settings"}
+                </button>
+                {settingsSaved && (
+                  <span className="text-sm text-green-600 flex items-center gap-1">
+                    <CheckCircle size={14} /> Saved
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
         )}
 

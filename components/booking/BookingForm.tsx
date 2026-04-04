@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { type DateRange } from "react-day-picker"
 import { format } from "date-fns"
 import BookingCalendar from "./BookingCalendar"
@@ -22,6 +22,8 @@ type PriceData = {
   totalAccommodation: number
   totalAmount: number
   depositAmount: number
+  discountPct?: number
+  discountAmount?: number
 }
 
 export default function BookingForm() {
@@ -29,6 +31,7 @@ export default function BookingForm() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>()
   const [nights, setNights] = useState(0)
   const [priceData, setPriceData] = useState<PriceData | null>(null)
+  const [minStayNights, setMinStayNights] = useState(1)
   const [form, setForm] = useState<FormData>({
     guestName: "",
     guestEmail: "",
@@ -39,6 +42,10 @@ export default function BookingForm() {
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+
+  useEffect(() => {
+    fetch("/api/settings").then(r => r.json()).then(s => setMinStayNights(s.minStayNights || 1)).catch(() => {})
+  }, [])
 
   const totalAmount = priceData?.totalAmount ?? (nights * property.pricePerNight + property.cleaningFee)
   const depositAmount = priceData?.depositAmount ?? property.deposit
@@ -61,6 +68,10 @@ export default function BookingForm() {
     e.preventDefault()
     if (!dateRange?.from || !dateRange?.to || nights < 1) {
       setError("Please select valid check-in and check-out dates.")
+      return
+    }
+    if (nights < minStayNights) {
+      setError(`Minimum stay is ${minStayNights} night${minStayNights !== 1 ? "s" : ""}.`)
       return
     }
     setError("")
@@ -275,6 +286,9 @@ export default function BookingForm() {
           depositAmount={depositAmount}
           chargeAmount={chargeAmount}
           breakdown={priceData?.breakdown}
+          discountPct={priceData?.discountPct}
+          discountAmount={priceData?.discountAmount}
+          minStayNights={minStayNights}
         />
       </div>
     </div>

@@ -24,7 +24,7 @@ export const property = {
   airbnbUrl: "https://www.airbnb.com/rooms/1150678401509667504",
   website: "https://katerinashouse.com",
   pricePerNight: 95, // EUR — adjust as needed
-  cleaningFee: 50,
+  cleaningFee: 20,
   deposit: 200,
 };
 

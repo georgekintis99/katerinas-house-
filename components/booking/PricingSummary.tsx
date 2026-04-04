@@ -14,6 +14,9 @@ type Props = {
   depositAmount: number
   chargeAmount: number
   breakdown?: { pricePerNight: number; nights: number; subtotal: number; label?: string }[]
+  discountPct?: number
+  discountAmount?: number
+  minStayNights?: number
 }
 
 export default function PricingSummary({
@@ -25,6 +28,9 @@ export default function PricingSummary({
   depositAmount,
   chargeAmount,
   breakdown,
+  discountPct,
+  discountAmount,
+  minStayNights,
 }: Props) {
   return (
     <div className="sticky top-28">
@@ -98,6 +104,12 @@ export default function PricingSummary({
                 <span>Cleaning fee</span>
                 <span>€{property.cleaningFee}</span>
               </div>
+              {discountAmount && discountAmount > 0 ? (
+                <div className="flex justify-between text-green-700">
+                  <span>{discountPct}% discount</span>
+                  <span>−€{discountAmount}</span>
+                </div>
+              ) : null}
               <div className="h-px bg-sand/40 my-1" />
               <div className="flex justify-between font-medium text-charcoal">
                 <span>Total</span>
@@ -128,9 +140,16 @@ export default function PricingSummary({
             </div>
           </>
         ) : (
-          <p className="text-sm text-charcoal/40 text-center py-6">
-            Select dates to see the price breakdown.
-          </p>
+          <div className="text-center py-6">
+            <p className="text-sm text-charcoal/40">
+              Select dates to see the price breakdown.
+            </p>
+            {minStayNights && minStayNights > 1 ? (
+              <p className="text-xs text-charcoal/30 mt-2">
+                Minimum stay: {minStayNights} nights
+              </p>
+            ) : null}
+          </div>
         )}
       </div>
 

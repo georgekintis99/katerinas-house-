@@ -11,11 +11,19 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Missing dates" }, { status: 400 })
   }
 
-  const { data: overrides } = await supabaseAdmin
-    .from("pricing_overrides")
-    .select("*")
-    .lte("start_date", checkOut)
-    .gte("end_date", checkIn)
+  const [{ data: overrides }, { data: settingsData }] = await Promise.all([
+    supabaseAdmin
+      .from("pricing_overrides")
+      .select("*")
+      .lte("start_date", checkOut)
+      .gte("end_date", checkIn),
+    supabaseAdmin.from("site_settings").select("*"),
+  ])
+
+  const settingsMap: Record<string, string> = {}
+  for (const row of (settingsData || [])) settingsMap[row.key] = row.value
+  const weeklyDiscountPct = parseInt(settingsMap.weekly_discount_pct || "0")
+  const monthlyDiscountPct = parseInt(settingsMap.monthly_discount_pct || "0")
 
   const parseLocal = (s: string) => {
     const [y, m, d] = s.split("-").map(Number)
@@ -57,12 +65,21 @@ export async function GET(req: Request) {
 
   const totalAccommodation = nights.reduce((s, n) => s + n.price, 0)
 
+  // Apply length-of-stay discount
+  let discountPct = 0
+  if (nights.length >= 28 && monthlyDiscountPct > 0) discountPct = monthlyDiscountPct
+  else if (nights.length >= 7 && weeklyDiscountPct > 0) discountPct = weeklyDiscountPct
+
+  const discountAmount = discountPct > 0 ? Math.round(totalAccommodation * discountPct / 100) : 0
+
   return NextResponse.json({
     nights: nights.length,
     breakdown,
     totalAccommodation,
+    discountPct,
+    discountAmount,
     cleaningFee: property.cleaningFee,
-    totalAmount: totalAccommodation + property.cleaningFee,
+    totalAmount: totalAccommodation - discountAmount + property.cleaningFee,
     depositAmount: property.deposit,
   })
 }
