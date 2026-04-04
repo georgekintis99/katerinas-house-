@@ -5,7 +5,7 @@ import { nearbyPlaces, property } from "@/lib/mockData"
 import { MapPin, Navigation } from "lucide-react"
 
 export default function LocationPage() {
-  const mapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || ""}&q=${property.coordinates.lat},${property.coordinates.lng}&zoom=15`
+  const mapsEmbedUrl = `https://maps.google.com/maps?q=${property.coordinates.lat},${property.coordinates.lng}&z=15&output=embed`
   const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${property.coordinates.lat},${property.coordinates.lng}`
 
   return (
@@ -45,39 +45,18 @@ export default function LocationPage() {
             viewport={{ once: true }}
             className="lg:col-span-2"
           >
-            {process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ? (
-              <div className="w-full overflow-hidden border border-sand/40" style={{ height: "480px" }}>
-                <iframe
-                  src={mapsEmbedUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Katerina's House location"
-                />
-              </div>
-            ) : (
-              /* Fallback static map placeholder */
-              <div
-                className="w-full bg-sand-light border border-sand/40 flex flex-col items-center justify-center gap-4"
-                style={{ height: "480px" }}
-              >
-                <MapPin size={40} className="text-olive opacity-40" />
-                <p className="text-charcoal/50 text-sm text-center px-8">
-                  Interactive map will appear here once the Google Maps API key is configured.
-                </p>
-                <a
-                  href={mapsDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  Open in Google Maps
-                </a>
-              </div>
-            )}
+            <div className="w-full overflow-hidden border border-sand/40" style={{ height: "480px" }}>
+              <iframe
+                src={mapsEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Katerina's House location"
+              />
+            </div>
 
             {/* Directions link */}
             <div className="mt-4 flex gap-4">
